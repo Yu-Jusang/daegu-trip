@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<title>대구 1박 2일 여행 계획</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.20/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.20/500.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/trip.css">
+</head>
+<body data-project="daegu">
+<nav class="topbar" aria-label="주 메뉴"><div class="wrap wide"><a class="brand" href="./"><span class="mark" aria-hidden="true"></span><span class="brand-name">대구 1박 2일</span></a><div class="nav-links"><a href="#s-map">지도</a><a href="#s-plan">일정</a><a href="#s-stay">숙소</a><a href="#s-prep">준비</a></div></div></nav>
+
+<header class="hero"><div class="hero-art"><svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+  <g stroke="currentColor" stroke-width="2" opacity=".55">
+    <polyline points="560,40 500,60 430,48 370,52 345,95 340,140 320,200 318,250 305,300 255,325 200,340" stroke-width="6" opacity=".55"/>
+  </g>
+  <g fill="currentColor">
+    <circle cx="560" cy="40" r="7"/><circle cx="500" cy="60" r="5"/><circle cx="430" cy="48" r="5"/><circle cx="370" cy="52" r="5"/>
+    <circle cx="345" cy="95" r="5"/><circle cx="340" cy="140" r="7"/><circle cx="320" cy="200" r="5"/><circle cx="318" cy="250" r="5"/>
+    <circle cx="305" cy="300" r="9"/><circle cx="255" cy="325" r="5"/><circle cx="200" cy="340" r="5"/>
+  </g>
+  <g stroke="currentColor" stroke-dasharray="3 7" stroke-width="2" opacity=".45">
+    <path d="M340 140 L390 120 L430 160 L300 380 L230 360 L305 300"/>
+  </g>
+</svg></div><div class="wrap wide"><div class="hero-text">
+<nav class="crumbs" aria-label="경로"><span>여행</span><span aria-hidden="true"> / </span><span aria-current="page">대구</span></nav>
+<div class="meta-row"><p class="eyebrow">2026. 12. 26 (토) – 12. 27 (일) · 대학생 12명</p><span class="status">숙소 예약 전</span></div>
+<h1>대구 1박 2일 여행 계획</h1>
+<p class="summary">숙소를 지하철 1호선 영대병원역 근처에 잡고, 같은 1호선 위에 있는 동대구역 · 반월당 · 앞산 · 안지랑을 오가는 계획입니다. 낮에는 시내를 돌고, 밤에는 숙소에서 다 같이 요리하고 술 마십니다.</p>
+<dl class="metrics"><div><dt>도착 → 해산</dt><dd>12:00 → 14:30</dd></div><div><dt>숙소 1인 부담</dt><dd>약 3.3만 원</dd></div><div><dt>주요 이동</dt><dd>1호선 한 줄</dd></div></dl>
+<p class="note">위치 일부는 대략적인 지점입니다. 길 찾기는 카카오맵·네이버지도로 하세요.</p>
+</div></div></header>
+
+<div class="wrap wide layout"><nav class="toc" aria-label="목차"><ol>
+<li><a href="#s-map"><span class="n">01</span>지도</a></li>
+<li><a href="#s-plan"><span class="n">02</span>일정</a></li>
+<li><a href="#s-stay"><span class="n">03</span>숙소</a></li>
+<li><a href="#s-move"><span class="n">04</span>이동 · 짐</a></li>
+<li><a href="#s-food"><span class="n">05</span>먹거리</a></li>
+<li><a href="#s-party"><span class="n">06</span>장보기 · 역할</a></li>
+<li><a href="#s-prep"><span class="n">07</span>출발 전 확인</a></li>
+</ol></nav><main class="content">
+
+<section id="s-map" aria-labelledby="s-map-h"><div class="sec-head"><span class="n">01</span><h2 id="s-map-h">지도</h2></div>
+<p>번호는 가는 순서입니다. 핀을 누르면 시간과 할 일이 나오고, 아래 일정에서 항목을 누르면 지도가 그 장소로 이동합니다.</p>
+<div class="map-tools" role="group" aria-label="날짜 선택">
+  <button type="button" data-day="all" aria-pressed="true">전체</button>
+  <button type="button" data-day="1" aria-pressed="false">1일차</button>
+  <button type="button" data-day="2" aria-pressed="false">2일차</button>
+</div>
+<div id="map" role="region" aria-label="대구 여행 동선 지도"></div>
+<div class="map-legend">
+  <span><i class="sw"></i>지하철 1호선</span><span><i class="sw walk"></i>도보</span><span><i class="sw taxi"></i>택시</span>
+  <span><i class="daydot d1"></i>1일차</span><span><i class="daydot d2"></i>2일차</span>
+</div>
+</section>
+
+<section id="s-plan" aria-labelledby="s-plan-h"><div class="sec-head"><span class="n">02</span><h2 id="s-plan-h">일정</h2></div>
+<div class="timeline">
+<p class="tl-day">2026. 12. 26 (토) · 1일차</p>
+<article class="tl-item" data-n="1"><div class="tl-when"><time class="tl-time" datetime="2026-12-26T12:00:00+09:00">12:00</time></div><div class="tl-body"><div class="tl-head"><h3 class="tl-title"><span class="num-badge d1">1</span>동대구역 도착</h3></div><div class="tl-content"><p>도착하면 바로 지하철 1호선을 탑니다.</p></div></div></article>
+<article class="tl-item" data-n="2"><div class="tl-when"><time class="tl-time" datetime="2026-12-26T12:30:00+09:00">12:30</time></div><div class="tl-body"><div class="tl-head"><h3 class="tl-title"><span class="num-badge d1">2</span>숙소에 짐 놓기</h3><span class="tag tag-sub">1호선 약 20분</span></div><div class="tl-content"><p>동대구역에서 영대병원역까지 갈아타지 않고 갑니다. 체크인 전이라 호스트에게 짐 보관을 미리 허락받아야 합니다.</p></div></div></article>
+<article class="tl-item" data-n="3"><div class="tl-when"><time class="tl-time" datetime="2026-12-26T13:00:00+09:00">13:00</time></div><div class="tl-body"><div class="tl-head"><h3 class="tl-title"><span class="num-badge d1">3</span>점심: 동인동 찜갈비</h3><span class="tag tag-sub">1호선 3정거장</span><span class="tag tag-local">도보 15분</span></div><div class="tl-content"><p>반월당역에서 내려 걸어갑니다. 12명이라 단체 예약이 필요합니다. 예약이 어려우면 반월당 근처 납작만두로 바꿉니다.</p></div></div></article>
+<article class="tl-item" data-n="4"><div class="tl-when"><time class="tl-time" datetime="2026-12-26T14:00:00+09:00">14:00</time></div><div class="tl-body"><div class="tl-head"><h3 class="tl-title"><span class="num-badge d1">4</span>근대골목</h3><span class="tag tag-local">도보 15분</span></div><div class="tl-content"><p>청라언덕 → 3·1만세운동길 계단 → 계산성당 → 약령시 순서로 걷습니다.</p></div></div></article>
+<article class="tl-item" data-n="5"><div class="tl-when"><time class="tl-time" datetime="2026-12-26T15:30:00+09:00">15:30</time></div><div class="tl-body"><div class="tl-head"><h3 class="tl-title"><span class="num-badge d1">5</span>김광석 다시그리기길</h3><span class="tag tag-local">도보 15분 · 택시 5분</span></div><div class="tl-content"><p>벽화 거리에서 단체 사진을 찍고 근처 카페에서 쉽니다.</p></div></div></article>
+<article class="tl-item" data-n="6"><div class="tl-when"><time class="tl-time" datetime="2026-12-26T16:30:00+09:00">16:30</time></div><div class="tl-body"><div class="tl-head"><h3 class="tl-title"><span class="num-badge d1">6</span>앞산 케이블카 · 전망대</h3><span class="tag tag-both">택시 4대 · 10분</span></div><div class="tl-content"><p>일몰(17:20 무렵)부터 야경까지 봅니다. 겨울 운행 마감 시간을 미리 확인하고, 바람이 세니 따뜻하게 입습니다.</p></div></div></article>
+<article class="tl-item" data-n="7"><div class="tl-when"><time class="tl-time" datetime="2026-12-26T18:30:00+09:00">18:30</time></div><div class="tl-body"><div class="tl-head"><h3 class="tl-title"><span class="num-badge d1">7</span>안지랑 곱창골목</h3><span class="tag tag-local">도보</span></div><div class="tl-content"><p>앞산에서 내려오는 길에 있습니다. 숙소 파티가 있으니 1인분씩 가볍게 먹습니다.</p></div></div></article>
+<article class="tl-item" data-n="8"><div class="tl-when"><time class="tl-time" datetime="2026-12-26T19:30:00+09:00">19:30</time></div><div class="tl-body"><div class="tl-head"><h3 class="tl-title"><span class="num-badge d1">8</span>장보기</h3><span class="tag tag-both">택시 5분</span></div><div class="tl-content"><p>숙소 근처 마트에서 술과 요리 재료를 삽니다. 목록은 06번에 있습니다.</p></div></div></article>
+<article class="tl-item" data-n="9"><div class="tl-when"><time class="tl-time" datetime="2026-12-26T20:00:00+09:00">20:00</time></div><div class="tl-body"><div class="tl-head"><h3 class="tl-title"><span class="num-badge d1">9</span>숙소 파티</h3></div><div class="tl-content"><p>부대찌개 · 떡볶이를 만들고 치킨을 곁들여 술 게임을 합니다. 옥상 바비큐는 호스트 확인 후에 합니다.</p></div></div></article>
+
+<p class="tl-day">2026. 12. 27 (일) · 2일차</p>
+<article class="tl-item" data-n="10"><div class="tl-when"><time class="tl-time" datetime="2026-12-27T10:30:00+09:00">10:30</time></div><div class="tl-body"><div class="tl-head"><h3 class="tl-title"><span class="num-badge d2">10</span>정리 · 체크아웃</h3></div><div class="tl-content"><p>체크아웃은 오전 11시입니다. 설거지와 쓰레기 담당을 전날 정해 둡니다.</p></div></div></article>
+<article class="tl-item" data-n="11"><div class="tl-when"><time class="tl-time" datetime="2026-12-27T11:00:00+09:00">11:00</time></div><div class="tl-body"><div class="tl-head"><h3 class="tl-title"><span class="num-badge d2">11</span>앞산 카페거리 브런치</h3><span class="tag tag-both">택시 5분</span></div><div class="tl-content"><p>해장 겸 브런치와 커피.</p></div></div></article>
+<article class="tl-item" data-n="12"><div class="tl-when"><time class="tl-time" datetime="2026-12-27T12:30:00+09:00">12:30</time></div><div class="tl-body"><div class="tl-head"><h3 class="tl-title"><span class="num-badge d2">12</span>마무리 활동 (택 1)</h3><span class="tag tag-both">택시 10분</span></div><div class="tl-content"><p>두류공원 83타워 전망대에 오르거나, 반월당 · 동성로에서 볼링 · 방탈출로 6 대 6 팀 대결을 합니다. 이월드 놀이기구는 겨울이라 뺐습니다.</p></div></div></article>
+<article class="tl-item" data-n="13"><div class="tl-when"><time class="tl-time" datetime="2026-12-27T14:30:00+09:00">14:30</time></div><div class="tl-body"><div class="tl-head"><h3 class="tl-title"><span class="num-badge d2">13</span>동대구역 해산</h3><span class="tag tag-sub">1호선 약 20분</span></div><div class="tl-content"><p>영대병원역에서 1호선 한 번이면 됩니다. 기념품은 동대구역에서 삼송빵집 옥수수빵.</p></div></div></article>
+</div>
+</section>
+
+<section id="s-stay" aria-labelledby="s-stay-h"><div class="sec-head"><span class="n">03</span><h2 id="s-stay-h">숙소</h2></div>
+<p>12월 26일 – 27일, 12명으로 예약 가능한 것을 2026년 11월 28일에 확인했습니다. 금액은 그날 에어비앤비에 표시된 총액입니다.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">숙소</th><th scope="col">위치</th><th scope="col" class="num">총액</th><th scope="col" class="num">1인</th><th scope="col">특징</th><th scope="col">상태</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://www.airbnb.co.kr/rooms/22756531">갤러리 하우스</a></th><td>1호선 영대병원역 2분</td><td class="num">400,900원</td><td class="num">약 3.3만 원</td><td>침대 16개 · 욕실 2개 · 옥상 바비큐 · 후기 173개(4.73)</td><td><span class="tag tag-server">1순위</span></td></tr>
+<tr><th scope="row"><a href="https://www.airbnb.co.kr/rooms/1825913934271595579">김광석길 파티룸</a></th><td>경대병원역 5분</td><td class="num">600,000원</td><td class="num">5만 원</td><td>최대 15명 · 욕실 2개 · 체크아웃 13시 · 12/25까지 무료 취소 · 후기 없음</td><td><span class="tag tag-local">예비</span></td></tr>
+</tbody></table></div>
+<dl class="deflist">
+<div><dt>호스트에게 물을 것</dt><dd>12시쯤 짐을 먼저 맡길 수 있는지, 12명이 실내에서 술을 마셔도 되는지, 겨울에도 옥상 바비큐를 쓸 수 있는지.</dd></div>
+<div><dt>결제 전에</dt><dd>환불 규정을 확인합니다. 연말 토요일이라 빨리 찹니다.</dd></div>
+</dl>
+</section>
+
+<section id="s-move" aria-labelledby="s-move-h"><div class="sec-head"><span class="n">04</span><h2 id="s-move-h">이동 · 짐</h2></div>
+<dl class="deflist">
+<div><dt>지하철</dt><dd>각자 교통카드나 모바일 교통카드를 충전해 옵니다. 지하철끼리 갈아타는 건 추가 요금이 없습니다.</dd></div>
+<div><dt>택시</dt><dd>4대에 3명씩 나눠 탑니다. 앞산 오르막과 2일차 이동에만 씁니다.</dd></div>
+<div><dt>조 나누기</dt><dd>6명씩 2조, 조장 1명씩. 환승할 때 조장이 인원을 셉니다.</dd></div>
+<div><dt>짐</dt><dd>1박이라 캐리어 대신 백팩이나 작은 더플백으로 옵니다. 숙소가 짐을 안 받아 주면 짐 보관 앱(Bounce, Qeepl)으로 반월당이나 숙소 근처에 맡깁니다.</dd></div>
+</dl>
+</section>
+
+<section id="s-food" aria-labelledby="s-food-h"><div class="sec-head"><span class="n">05</span><h2 id="s-food-h">먹거리</h2></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">이름</th><th scope="col">무엇</th><th scope="col">언제</th></tr></thead><tbody>
+<tr><th scope="row">찜갈비</th><td>매운 양념으로 찐 소갈비, 동인동이 원조 골목</td><td>1일차 점심</td></tr>
+<tr><th scope="row">납작만두</th><td>얇게 구운 만두에 간장 · 고춧가루 · 파</td><td>점심 대안 · 간식</td></tr>
+<tr><th scope="row">막창 · 곱창</th><td>안지랑 곱창골목</td><td>1일차 저녁</td></tr>
+<tr><th scope="row">치킨</th><td>대구는 치킨의 도시, 파티용 포장</td><td>1일차 밤</td></tr>
+<tr><th scope="row">옥수수빵</th><td>삼송빵집, 대구 빵 기념품</td><td>2일차 동대구역</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s-party" aria-labelledby="s-party-h"><div class="sec-head"><span class="n">06</span><h2 id="s-party-h">장보기 · 역할</h2></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">항목</th><th scope="col" class="num">12명 기준</th></tr></thead><tbody>
+<tr><th scope="row">소주</th><td class="num">18병</td></tr>
+<tr><th scope="row">맥주 큰 페트</th><td class="num">5개</td></tr>
+<tr><th scope="row">떡볶이 떡</th><td class="num">1.2kg</td></tr>
+<tr><th scope="row">부대찌개</th><td class="num">큰 냄비 2번</td></tr>
+<tr><th scope="row">치킨</th><td class="num">3 – 4마리</td></tr>
+<tr><th scope="row">기타</th><td class="num">음료 · 과자 · 종이컵 · 접시 · 쓰레기봉투 · 얼음 · 다음 날 라면</td></tr>
+</tbody></table></div>
+<dl class="deflist">
+<div><dt>총무 1명</dt><dd>회비를 미리 걷고 정산합니다.</dd></div>
+<div><dt>요리 2 – 3명</dt><dd>부대찌개와 떡볶이 담당.</dd></div>
+<div><dt>장보기 3명</dt><dd>나머지는 먼저 숙소에 들어가 세팅합니다.</dd></div>
+<div><dt>정리 담당</dt><dd>다음 날 설거지와 쓰레기. 정리가 안 되면 추가 요금을 무는 숙소가 많습니다.</dd></div>
+</dl>
+<p class="small muted">술 양은 마시는 인원에 따라 조정합니다.</p>
+</section>
+
+<section id="s-prep" aria-labelledby="s-prep-h"><div class="sec-head"><span class="n">07</span><h2 id="s-prep-h">출발 전 확인</h2></div>
+<ul class="checks">
+<li>숙소 예약과 호스트 답장 (짐 보관 · 음주 · 바비큐)</li>
+<li>찜갈비 · 곱창집 12명 단체 예약</li>
+<li>앞산 케이블카 겨울 운행 시간</li>
+<li>KTX · SRT 표 (12:00 전후 동대구역 도착)</li>
+<li>교통카드 충전, 회비 송금</li>
+<li>두꺼운 옷 (12월 말, 전망대 바람)</li>
+</ul>
+</section>
+
+</main></div>
+<footer class="wrap wide"><p class="small muted">지도 데이터 © OpenStreetMap 기여자 · 2026-11-28 작성</p></footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="assets/map.js"></script>
+</body>
+</html>
