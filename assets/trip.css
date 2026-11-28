@@ -68,3 +68,11 @@
 .tag-sub { background: var(--subway); color: #fff; border: 1px solid var(--subway); }
 .checks { margin: 0; padding-left: 1.2em; }
 .checks li { margin: 4px 0; }
+
+.map-tools.sub button { font-size: 13px; padding: 4px 12px; }
+.stay-pin {
+  display: inline-block; padding: 3px 8px; border-radius: 6px; font: 700 12px/1.4 var(--sans);
+  background: #fff; color: #555; border: 2px solid #999; box-shadow: 0 1px 4px rgba(0,0,0,.3); white-space: nowrap;
+}
+.stay-pin.on { background: #c8323f; color: #fff; border-color: #fff; }
+.staykey { display: inline-block; width: 22px; height: 14px; border-radius: 4px; background: #c8323f; }
