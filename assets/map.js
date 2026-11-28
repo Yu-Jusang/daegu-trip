@@ -166,6 +166,14 @@
       .bindPopup(`<b>${P[k].name}</b><small>대략 위치 · 정확한 위치는 숙소 후보 표의 지도 링크로 확인</small>`).addTo(map);
   });
 
+  // 여행지 안내 카드 내용을 그대로 가져와 펼치기/접기로 보여 준다
+  const guideHTML = gid => {
+    const card = gid && document.getElementById(gid);
+    if (!card) return '';
+    const parts = ['.g-where', '.deflist', '.g-tip'].map(sel => card.querySelector(sel)).filter(Boolean).map(e => e.outerHTML).join('');
+    return `<details class="tl-guide"><summary>여행지 안내 펼치기</summary><div class="tl-guide-body">${parts}</div></details>`;
+  };
+
   const seg = (no, a, b) => {
     const st = LINES[no].st; const i0 = st.findIndex(x => x[0] === a), i1 = st.findIndex(x => x[0] === b);
     return (i0 <= i1 ? st.slice(i0, i1 + 1) : st.slice(i1, i0 + 1).reverse()).map(x => [x[1], x[2]]);
@@ -184,11 +192,11 @@
       }
       const k = count[s.k] = (count[s.k] || 0) + 1;
       const [lat, lng] = P[s.k].ll, shift = (k - 1) * 0.0005;
-      const guide = P[s.k].g ? `<br><a href="#${P[s.k].g}">여행지 안내 보기</a>` : '';
+      const guide = guideHTML(P[s.k].g);
       const m = L.marker([lat - shift * 0.4, lng + shift], {
         icon: L.divIcon({ className: '', html: `<div class="pin d${s.d}" data-n="${s.n}">${s.n}</div>`, iconSize: [28, 28], iconAnchor: [14, 14] }),
         riseOnHover: true, title: `${s.n}. ${s.title}`,
-      }).bindPopup(`<b>${s.n}. ${s.title}</b><span class="t">${s.d}일차 ${s.t}</span><br>${s.note}<br><small>${P[s.k].name}${P[s.k].approx ? ' (대략 위치)' : ''}</small>${guide}`).addTo(g[s.d]);
+      }).bindPopup(`<b>${s.n}. ${s.title}</b><span class="t">${s.d}일차 ${s.t}</span><br>${s.note}<br><small>${P[s.k].name}${P[s.k].approx ? ' (대략 위치)' : ''}</small>${guide}`, { maxWidth: 340 }).addTo(g[s.d]);
       m.on('click', () => mark(s.n, false));
       markers[id + '-' + s.n] = m;
     });
@@ -209,8 +217,8 @@
       html += `<p class="tl-day">${d === 1 ? '2026. 12. 26 (토) · 1일차' : '2026. 12. 27 (일) · 2일차'}</p>`;
       c.stops.filter(s => s.d === d).forEach(s => {
         const tag = s.leg ? `<span class="tag ${s.leg.m === 'sub' ? 'tag-sub' : s.leg.m === 'taxi' ? 'tag-both' : 'tag-local'}">${s.leg.txt}</span>` : '';
-        const more = P[s.k].g ? ` <a class="g-link" href="#${P[s.k].g}">안내</a>` : '';
-        html += `<article class="tl-item" data-n="${s.n}"><div class="tl-when"><time class="tl-time">${s.t}</time></div><div class="tl-body"><div class="tl-head"><h3 class="tl-title"><span class="num-badge d${s.d}">${s.n}</span>${s.title}</h3>${tag}</div><div class="tl-content"><p>${s.note}${more}</p></div></div></article>`;
+        const more = guideHTML(P[s.k].g);
+        html += `<article class="tl-item" data-n="${s.n}"><div class="tl-when"><time class="tl-time">${s.t}</time></div><div class="tl-body"><div class="tl-head"><h3 class="tl-title"><span class="num-badge d${s.d}">${s.n}</span>${s.title}</h3>${tag}</div><div class="tl-content"><p>${s.note}</p>${more}</div></div></article>`;
       });
     });
     box.innerHTML = html;
@@ -242,7 +250,7 @@
   }
   function bindTimeline() {
     document.querySelectorAll('#plan .timeline:not([hidden]) .tl-item').forEach(it => {
-      it.onclick = e => { if (e.target.closest('a')) return; mark(+it.dataset.n, true); document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+      it.onclick = e => { if (e.target.closest('a, details')) return; mark(+it.dataset.n, true); document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
     });
   }
   bar.addEventListener('click', e => { const b = e.target.closest('button[data-course]'); if (!b) return; cur = b.dataset.course; day = 'all'; render(); });

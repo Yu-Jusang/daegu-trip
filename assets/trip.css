@@ -92,3 +92,17 @@
 .stn-label.l3 { color: #8a6500; }
 .course-table { margin-top: 16px; }
 .g-link { font-size: 13px; margin-left: 4px; }
+
+.tl-guide { margin-top: 6px; }
+.tl-guide summary { cursor: pointer; font-size: 13.5px; color: var(--accent); font-weight: 600; list-style: none; }
+.tl-guide summary::-webkit-details-marker { display: none; }
+.tl-guide summary::before { content: "▸ "; }
+.tl-guide[open] summary::before { content: "▾ "; }
+.tl-guide[open] summary { margin-bottom: 6px; }
+.tl-guide-body { border-left: 2px solid var(--rule-strong); padding: 4px 0 4px 12px; font-size: 14px; }
+.tl-guide-body .deflist { margin: 0; }
+.tl-guide-body .g-where { margin: 0 0 6px; }
+.leaflet-popup-content .tl-guide summary { color: #c8323f; }
+.leaflet-popup-content .tl-guide-body { color: #222; border-left-color: #ccc; font-size: 13px; }
+.leaflet-popup-content .tl-guide-body dl, .leaflet-popup-content .tl-guide-body dd { margin: 0; }
+.leaflet-popup-content .tl-guide-body dt { font-weight: 700; margin-top: 4px; }
