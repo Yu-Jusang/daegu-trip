@@ -171,7 +171,7 @@
     const card = gid && document.getElementById(gid);
     if (!card) return '';
     const parts = ['.g-where', '.deflist', '.g-tip'].map(sel => card.querySelector(sel)).filter(Boolean).map(e => e.outerHTML).join('');
-    return `<details class="tl-guide"><summary>여행지 안내 펼치기</summary><div class="tl-guide-body">${parts}</div></details>`;
+    return `<details class="tl-guide"><summary>여행지 안내</summary><div class="tl-guide-body">${parts}</div></details>`;
   };
 
   const seg = (no, a, b) => {
