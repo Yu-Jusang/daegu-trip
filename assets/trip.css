@@ -76,3 +76,12 @@
 }
 .stay-pin.on { background: #c8323f; color: #fff; border-color: #fff; }
 .staykey { display: inline-block; width: 22px; height: 14px; border-radius: 4px; background: #c8323f; }
+
+.guide { display: grid; gap: 14px; }
+.g-card { border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; background: var(--surface); scroll-margin-top: 80px; }
+.g-card:target { border-color: var(--accent); }
+.g-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+.g-head h3 { margin: 0; font-size: 18px; }
+.g-where { color: var(--text-3); font-size: 13.5px; margin: 4px 0 8px; }
+.g-tip { font-size: 13.5px; color: var(--text-2); margin: 8px 0 0; padding-left: 10px; border-left: 2px solid var(--accent); }
+.g-card .deflist { margin: 0; }

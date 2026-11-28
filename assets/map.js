@@ -28,6 +28,7 @@
     chilseong: { ll: [35.87700, 128.60400], name: '칠성시장', approx: true },
   };
 
+  const GUIDE = {"geundae": "g-geundae", "spark": "g-spark", "dongseong": "g-spark", "apsan": "g-apsan", "anjirang": "g-anjirang", "lunch": "g-lunch", "ayang": "g-ayang", "dongchon": "g-dongchon", "knu": "g-knu", "chilseong": "g-chilseong"};
   const LUNCH = '따로국밥 · 납작만두 · 찜갈비 · 중화비빔밥 중 그날 기분대로';
   const PARTY = '레크리에이션 → 야식 배달(치킨 · 떡볶이) → 술자리, 새벽 2시 무렵까지';
 
@@ -133,7 +134,7 @@
       const m = L.marker([lat - shift * 0.4, lng + shift], {
         icon: L.divIcon({ className: '', html: `<div class="pin d${s.d}" data-n="${s.n}">${s.n}</div>`, iconSize: [28, 28], iconAnchor: [14, 14] }),
         riseOnHover: true, title: `${s.n}. ${s.title}`,
-      }).bindPopup(`<b>${s.n}. ${s.title}</b><span class="t">${s.d}일차 ${s.t}</span><br>${s.note}<br><small>${P[s.k].name}${P[s.k].approx ? ' (대략 위치)' : ''}</small>`).addTo(g[s.d]);
+      }).bindPopup(`<b>${s.n}. ${s.title}</b><span class="t">${s.d}일차 ${s.t}</span><br>${s.note}<br><small>${P[s.k].name}${P[s.k].approx ? ' (대략 위치)' : ''}</small>${GUIDE[s.k] ? `<br><a href="#${GUIDE[s.k]}">여행지 안내 보기</a>` : ''}`).addTo(g[s.d]);
       m.on('click', () => mark(s.n, false));
       markers[id + '-' + s.n] = m;
     });
