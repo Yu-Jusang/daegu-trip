@@ -137,7 +137,7 @@
   });
 
   // 숙소는 항상 표시
-  const STAYS = { sansu: '숙소 산수촌' };
+  const STAYS = { sansu: '산수촌' };
   Object.entries(STAYS).forEach(([k, label]) => {
     L.marker(P[k].ll, { icon: L.divIcon({ className: '', html: `<div class="stay-pin" data-stay="${k}">${label}</div>`, iconSize: [96, 24], iconAnchor: [48, 36] }), zIndexOffset: 500 })
       .bindPopup(`<b>${P[k].name}</b><small>대략 위치 · 정확한 위치는 숙소 표의 지도 링크로 확인</small>`).addTo(map);
