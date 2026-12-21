@@ -32,11 +32,8 @@
     deuran:    { ll: [35.83700, 128.62300], name: '들안길 먹거리타운', approx: true, g: 'g-suseong' },
     pyeonghwa: { ll: [35.88050, 128.63100], name: '평화시장 닭똥집골목 (동대구역 근처)', approx: true, g: 'g-pyeonghwa' },
     ayang:     { ll: [35.88650, 128.64200], name: '아양기찻길', approx: true, g: 'g-ayang' },
-    dongchon:  { ll: [35.88300, 128.65300], name: '동촌유원지', approx: true, g: 'g-dongchon' },
     cheukbaek: { ll: [35.92220, 128.66280], name: '도동 측백나무숲', approx: true, g: 'g-cheukbaek' },
     bullo:     { ll: [35.90850, 128.64400], name: '불로동 고분군', approx: true, g: 'g-bullo' },
-    palgong:   { ll: [35.99083, 128.69482], name: '팔공산 케이블카 승강장', g: 'g-palgong' },
-    donghwa:   { ll: [35.99271, 128.70471], name: '동화사', g: 'g-palgong' },
   };
 
   const LUNCH = '따로국밥 · 납작만두 · 찜갈비 · 중화비빔밥 중 그날 기분대로';
@@ -54,7 +51,8 @@
   // leg.m: sub | walk | taxi · leg.r: 지하철 구간 [[호선, 탄 역, 내린 역], ...]
   const COURSES = {
     A: { label: '코스 A · 시내 + 닭똥집', stay: 'sansu', summary: '교동시장 · 근대골목 · 더현대 · 스파크 관람차 일몰 · 평화시장 닭똥집. 저녁을 동대구역 옆에서 먹어 짐 찾기까지 동선이 가장 짧습니다.', stops: [
-      { d: 1, t: '12:00', k: 'dongdaegu', title: '동대구역 도착', note: BAG },
+      { d: 1, t: '11:00', k: 'dongdaegu', title: '동대구역 집합', note: BAG },
+      { d: 1, t: '11:20', k: 'shinsegae', title: '동대구역 주변 둘러보기', note: '대구신세계 구경 · 카페 · 단체 사진', leg: { m: 'walk', txt: '연결 통로' } },
       { d: 1, t: '12:30', k: 'gyodong', title: '점심: 교동시장', note: '따로국밥 · 납작만두 · 시장 먹거리', leg: { m: 'sub', r: [S(1, '동대구', '대구')], txt: '1호선 3정거장 + 도보' } },
       { d: 1, t: '13:40', k: 'geundae', title: '근대골목', note: GEUNDAE, leg: { m: 'walk', txt: '도보 20분' } },
       { d: 1, t: '15:20', k: 'hyundai', title: '더현대 대구 · 동성로 구경', note: '쉬어 가기 · 카페', leg: { m: 'walk', txt: '도보 10분' } },
@@ -63,14 +61,14 @@
       { d: 1, t: '19:15', k: 'dongdaegu', title: '동대구역에서 짐 찾기', note: PICK, leg: { m: 'walk', txt: '도보 10분' } },
       { d: 1, t: '19:45', k: 'sansu', title: '산수촌 입실', note: IN, leg: { m: 'taxi', txt: '택시 약 20분' } },
       { d: 1, t: '20:15', k: 'sansu', title: '숙소의 밤', note: NIGHT },
-      { d: 2, t: '10:30', k: 'sansu', title: '정리 · 퇴실', note: '퇴실 시간은 숙소와 확인' },
-      { d: 2, t: '11:00', k: 'cheukbaek', title: '도동 측백나무숲 산책', note: '천연기념물 제1호, 숙소 바로 근처', leg: { m: 'walk', txt: '도보 5분' } },
-      { d: 2, t: '11:40', k: 'dongchon', title: '동촌유원지 해장 브런치', note: '금호강변 식당 · 카페', leg: { m: 'taxi', txt: '택시 15분' } },
-      { d: 2, t: '13:00', k: 'ayang', title: '아양기찻길 산책', note: '옛 철교 위 카페 · 금호강 전망', leg: { m: 'walk', txt: '도보 15분' } },
-      { d: 2, t: '14:00', k: 'dongdaegu', title: '동대구역 해산 (14:30)', note: '기념품: 삼송빵집', leg: { m: 'sub', r: [S(1, '아양교', '동대구')], txt: '1호선 2정거장' } },
+      { d: 2, t: '10:00', k: 'sansu', title: '정리 · 퇴실', note: '늦어도 이 시간에는 나서기' },
+      { d: 2, t: '10:10', k: 'cheukbaek', title: '도동 측백나무숲 산책', note: '숙소 바로 근처 절벽 숲', leg: { m: 'walk', txt: '도보 5분' } },
+      { d: 2, t: '11:10', k: 'shinsegae', title: '대구신세계에서 해장 브런치', note: '식당가 · 기념품 사기', leg: { m: 'taxi', txt: '택시 약 20분' } },
+      { d: 2, t: '12:10', k: 'dongdaegu', title: '동대구 터미널 집합 · 해산', note: '12:30 서울행 고속버스 · 터미널은 동대구역 바로 옆', leg: { m: 'walk', txt: '도보 5분' } },
     ] },
-    B: { label: '코스 B · 시장 + 찜갈비 + 팔공산', stay: 'sansu', summary: '서문시장 · 근대골목 · 경상감영공원 · 동인동 찜갈비, 둘째 날은 숙소에서 가까운 팔공산 케이블카와 동화사.', stops: [
-      { d: 1, t: '12:00', k: 'dongdaegu', title: '동대구역 도착', note: BAG },
+    B: { label: '코스 B · 시장 + 찜갈비', stay: 'sansu', summary: '서문시장 · 근대골목 · 경상감영공원 · 동인동 찜갈비, 둘째 날은 숙소에서 가까운 불로동 고분군.', stops: [
+      { d: 1, t: '11:00', k: 'dongdaegu', title: '동대구역 집합', note: BAG },
+      { d: 1, t: '11:20', k: 'shinsegae', title: '동대구역 주변 둘러보기', note: '대구신세계 구경 · 카페 · 단체 사진', leg: { m: 'walk', txt: '연결 통로' } },
       { d: 1, t: '12:40', k: 'seomun', title: '점심: 서문시장', note: '칼국수 · 납작만두 · 씨앗호떡, 시장 구경', leg: { m: 'sub', r: [S(1, '동대구', '명덕'), S(3, '명덕', '서문시장')], txt: '1호선 → 명덕 환승 → 3호선, 약 25분' } },
       { d: 1, t: '14:00', k: 'geundae', title: '근대골목', note: GEUNDAE, leg: { m: 'walk', txt: '도보 10분' } },
       { d: 1, t: '15:30', k: 'gamyeong', title: '경상감영공원 · 대구근대역사관', note: '조선 경상도 관청 터와 근대 대구 전시', leg: { m: 'walk', txt: '도보 15분' } },
@@ -79,14 +77,14 @@
       { d: 1, t: '19:30', k: 'dongdaegu', title: '동대구역에서 짐 찾기', note: PICK, leg: { m: 'sub', r: [S(1, '칠성시장', '동대구')], txt: '도보 + 1호선 2정거장' } },
       { d: 1, t: '20:00', k: 'sansu', title: '산수촌 입실', note: IN, leg: { m: 'taxi', txt: '택시 약 20분' } },
       { d: 1, t: '20:30', k: 'sansu', title: '숙소의 밤', note: NIGHT },
-      { d: 2, t: '10:00', k: 'sansu', title: '정리 · 퇴실', note: '조금 일찍 나서기' },
-      { d: 2, t: '10:30', k: 'palgong', title: '팔공산 케이블카', note: '산 위 전망대에서 대구 시내 · 팔공산 능선 조망', leg: { m: 'taxi', txt: '택시 15분' } },
-      { d: 2, t: '11:40', k: 'donghwa', title: '동화사 산책', note: '신라 때 세운 절 · 큰 석조 약사여래불', leg: { m: 'walk', txt: '도보 15분' } },
-      { d: 2, t: '12:30', k: 'palgong', title: '점심: 팔공산 식당가', note: '산채비빔밥 · 손두부 · 파전', leg: { m: 'walk', txt: '도보 15분' } },
-      { d: 2, t: '13:40', k: 'dongdaegu', title: '동대구역 해산 (14:30)', note: '기념품: 삼송빵집', leg: { m: 'taxi', txt: '택시 약 30분' } },
+      { d: 2, t: '10:00', k: 'sansu', title: '정리 · 퇴실', note: '늦어도 이 시간에는 나서기' },
+      { d: 2, t: '10:10', k: 'bullo', title: '불로동 고분군', note: '삼국 시대 무덤 언덕 산책', leg: { m: 'taxi', txt: '택시 7분' } },
+      { d: 2, t: '11:10', k: 'shinsegae', title: '대구신세계에서 해장 브런치', note: '식당가 · 기념품 사기', leg: { m: 'taxi', txt: '택시 약 15분' } },
+      { d: 2, t: '12:10', k: 'dongdaegu', title: '동대구 터미널 집합 · 해산', note: '12:30 서울행 고속버스 · 터미널은 동대구역 바로 옆', leg: { m: 'walk', txt: '도보 5분' } },
     ] },
-    C: { label: '코스 C · 시내 + 수성못 일몰', stay: 'sansu', summary: '반월당 점심 · 근대골목 · 동성로 · 수성못 일몰 · 들안길 복어불고기, 둘째 날은 측백나무숲 · 불로동 고분군 · 아양기찻길.', stops: [
-      { d: 1, t: '12:00', k: 'dongdaegu', title: '동대구역 도착', note: BAG },
+    C: { label: '코스 C · 시내 + 수성못 일몰', stay: 'sansu', summary: '반월당 점심 · 근대골목 · 동성로 · 수성못 일몰 · 들안길 복어불고기, 둘째 날은 아양기찻길.', stops: [
+      { d: 1, t: '11:00', k: 'dongdaegu', title: '동대구역 집합', note: BAG },
+      { d: 1, t: '11:20', k: 'shinsegae', title: '동대구역 주변 둘러보기', note: '대구신세계 구경 · 카페 · 단체 사진', leg: { m: 'walk', txt: '연결 통로' } },
       { d: 1, t: '12:30', k: 'lunch', title: '점심: 대구 음식 (택 1)', note: LUNCH, leg: { m: 'sub', r: [S(1, '동대구', '반월당')], txt: '1호선 5정거장' } },
       { d: 1, t: '13:40', k: 'geundae', title: '근대골목', note: GEUNDAE, leg: { m: 'walk', txt: '도보 10분' } },
       { d: 1, t: '15:10', k: 'spark', title: '동성로 · 동성로 스파크', note: SPARK, leg: { m: 'walk', txt: '도보 10분' } },
@@ -95,15 +93,14 @@
       { d: 1, t: '19:30', k: 'dongdaegu', title: '동대구역에서 짐 찾기', note: PICK, leg: { m: 'taxi', txt: '택시 15분' } },
       { d: 1, t: '20:00', k: 'sansu', title: '산수촌 입실', note: IN, leg: { m: 'taxi', txt: '택시 약 20분' } },
       { d: 1, t: '20:30', k: 'sansu', title: '숙소의 밤', note: NIGHT },
-      { d: 2, t: '10:30', k: 'sansu', title: '정리 · 퇴실', note: '퇴실 시간은 숙소와 확인' },
-      { d: 2, t: '11:00', k: 'cheukbaek', title: '도동 측백나무숲 산책', note: '천연기념물 제1호, 숙소 바로 근처', leg: { m: 'walk', txt: '도보 5분' } },
-      { d: 2, t: '11:30', k: 'bullo', title: '불로동 고분군', note: '삼국 시대 무덤 언덕 산책', leg: { m: 'taxi', txt: '택시 7분' } },
-      { d: 2, t: '12:20', k: 'dongchon', title: '동촌유원지 해장 브런치', note: '금호강변 식당 · 카페', leg: { m: 'taxi', txt: '택시 10분' } },
-      { d: 2, t: '13:30', k: 'ayang', title: '아양기찻길 산책', note: '옛 철교 위 카페 · 금호강 전망', leg: { m: 'walk', txt: '도보 15분' } },
-      { d: 2, t: '14:15', k: 'dongdaegu', title: '동대구역 해산 (14:30)', note: '기념품: 삼송빵집', leg: { m: 'sub', r: [S(1, '아양교', '동대구')], txt: '1호선 2정거장' } },
+      { d: 2, t: '10:00', k: 'sansu', title: '정리 · 퇴실', note: '늦어도 이 시간에는 나서기' },
+      { d: 2, t: '10:20', k: 'ayang', title: '아양기찻길 산책', note: '옛 철교 위에서 금호강 전망', leg: { m: 'taxi', txt: '택시 15분' } },
+      { d: 2, t: '11:10', k: 'shinsegae', title: '대구신세계에서 해장 브런치', note: '식당가 · 기념품 사기', leg: { m: 'sub', r: [S(1, '아양교', '동대구')], txt: '1호선 2정거장' } },
+      { d: 2, t: '12:10', k: 'dongdaegu', title: '동대구 터미널 집합 · 해산', note: '12:30 서울행 고속버스 · 터미널은 동대구역 바로 옆', leg: { m: 'walk', txt: '도보 5분' } },
     ] },
-    D: { label: '코스 D · 동성로 놀거리', stay: 'sansu', summary: '교동시장 · 볼링이나 방탈출 팀 대결 · 더현대 · 스파크 관람차 일몰 · 동인동 찜갈비. 걷는 거리가 가장 짧고, 둘째 날은 동대구역에서 브런치.', stops: [
-      { d: 1, t: '12:00', k: 'dongdaegu', title: '동대구역 도착', note: BAG },
+    D: { label: '코스 D · 동성로 놀거리', stay: 'sansu', summary: '교동시장 · 볼링이나 방탈출 팀 대결 · 더현대 · 스파크 관람차 일몰 · 동인동 찜갈비. 걷는 거리가 가장 짧고, 둘째 날은 늦게까지 자고 바로 브런치.', stops: [
+      { d: 1, t: '11:00', k: 'dongdaegu', title: '동대구역 집합', note: BAG },
+      { d: 1, t: '11:20', k: 'shinsegae', title: '동대구역 주변 둘러보기', note: '대구신세계 구경 · 카페 · 단체 사진', leg: { m: 'walk', txt: '연결 통로' } },
       { d: 1, t: '12:30', k: 'gyodong', title: '점심: 교동시장', note: '따로국밥 · 납작만두 · 시장 먹거리', leg: { m: 'sub', r: [S(1, '동대구', '대구')], txt: '1호선 3정거장 + 도보' } },
       { d: 1, t: '13:30', k: 'dongseong', title: '볼링 · 방탈출 팀 대결', note: '6 대 7 두 팀, 진 팀이 야식 세팅', leg: { m: 'walk', txt: '도보 10분' } },
       { d: 1, t: '15:30', k: 'hyundai', title: '더현대 대구 구경', note: '팝업 매장 · 쉬는 시간', leg: { m: 'walk', txt: '도보 10분' } },
@@ -112,10 +109,9 @@
       { d: 1, t: '19:30', k: 'dongdaegu', title: '동대구역에서 짐 찾기', note: PICK, leg: { m: 'sub', r: [S(1, '칠성시장', '동대구')], txt: '도보 + 1호선 2정거장' } },
       { d: 1, t: '20:00', k: 'sansu', title: '산수촌 입실', note: IN, leg: { m: 'taxi', txt: '택시 약 20분' } },
       { d: 1, t: '20:30', k: 'sansu', title: '숙소의 밤', note: NIGHT },
-      { d: 2, t: '10:30', k: 'sansu', title: '정리 · 퇴실', note: '퇴실 시간은 숙소와 확인' },
-      { d: 2, t: '11:00', k: 'cheukbaek', title: '도동 측백나무숲 산책', note: '천연기념물 제1호, 숙소 바로 근처', leg: { m: 'walk', txt: '도보 5분' } },
-      { d: 2, t: '11:45', k: 'shinsegae', title: '대구신세계 브런치', note: '식당가에서 해장 · 아쿠아리움은 원하는 사람만 (유료)', leg: { m: 'taxi', txt: '택시 약 20분' } },
-      { d: 2, t: '14:00', k: 'dongdaegu', title: '동대구역 해산 (14:30)', note: '기념품: 삼송빵집', leg: { m: 'walk', txt: '연결 통로' } },
+      { d: 2, t: '10:45', k: 'sansu', title: '정리 · 퇴실', note: '늦어도 이 시간에는 나서기' },
+      { d: 2, t: '11:10', k: 'shinsegae', title: '대구신세계에서 해장 브런치', note: '식당가 · 기념품 사기', leg: { m: 'taxi', txt: '택시 약 20분' } },
+      { d: 2, t: '12:10', k: 'dongdaegu', title: '동대구 터미널 집합 · 해산', note: '12:30 서울행 고속버스 · 터미널은 동대구역 바로 옆', leg: { m: 'walk', txt: '도보 5분' } },
     ] },
   };
   Object.values(COURSES).forEach(c => c.stops.forEach((s, i) => { s.n = i + 1; }));
