@@ -40,7 +40,7 @@
   const BOK = '1순위 미성복어불고기 들안길 본점 · 대안 센복국';
   const NIGHT = '레크리에이션 · 노래방 → 야식 → 술자리, 새벽까지';
   const GEUNDAE = '청라언덕 · 3·1만세운동길 · 계산성당 · 이상화·서상돈 고택 · 약령시';
-  const SPARK = '옥상 관람차 · 오락실, 동성로 구경';
+  const SPARK = '옥상 관람차 · 오락실 · 카페, 2시간쯤 자유 시간';
   const BAG = '역 물품보관함에 짐 맡기기 (대형 칸 여러 개에 나눠 넣기)';
   const PICK = '보관함에서 짐 찾기 · 술 · 안주 장보기';
   const IN = '택시 4대로 이동 · 입실';
@@ -50,10 +50,9 @@
   const COURSES = {
     A: { label: '코스 A · 앞산 야경 (추천)', stay: 'sansu', summary: '근대골목 · 동성로 · 앞산 전망대 노을과 야경 · 찜갈비, 다음 날 영남제일관. 대구 시내가 한눈에 들어오는 전망대가 중심입니다.', stops: [
       { d: 1, t: '11:00', k: 'dongdaegu', title: '동대구역 집합', note: BAG },
-      { d: 1, t: '11:20', k: 'shinsegae', title: '동대구역 주변 둘러보기', note: '대구신세계 구경 · 카페 · 단체 사진', leg: { m: 'walk', txt: '연결 통로' } },
-      { d: 1, t: '12:30', k: 'lunch', title: '점심: 대구 음식 (택 1)', note: LUNCH, leg: { m: 'sub', r: [S(1, '동대구', '반월당')], txt: '1호선 5정거장' } },
-      { d: 1, t: '13:40', k: 'geundae', title: '근대골목', note: GEUNDAE, leg: { m: 'walk', txt: '도보 10분' } },
-      { d: 1, t: '15:10', k: 'spark', title: '동성로 · 동성로 스파크', note: SPARK, leg: { m: 'walk', txt: '도보 10분' } },
+      { d: 1, t: '11:40', k: 'lunch', title: '점심: 대구 음식 (택 1)', note: LUNCH, leg: { m: 'sub', r: [S(1, '동대구', '반월당')], txt: '1호선 5정거장' } },
+      { d: 1, t: '12:50', k: 'geundae', title: '근대골목', note: GEUNDAE, leg: { m: 'walk', txt: '도보 10분' } },
+      { d: 1, t: '14:20', k: 'spark', title: '동성로 · 동성로 스파크', note: SPARK, leg: { m: 'walk', txt: '도보 10분' } },
       { d: 1, t: '16:20', k: 'apsan', title: '앞산 케이블카 · 전망대', note: '17:15 무렵 해넘이 → 불 켜진 대구 시내 전체가 발아래', leg: { m: 'taxi', txt: '택시 20분' } },
       { d: 1, t: '18:40', k: 'jjim', title: '저녁: 동인동 찜갈비', note: JJIM, leg: { m: 'taxi', txt: '택시 20분' } },
       { d: 1, t: '20:10', k: 'dongdaegu', title: '동대구역에서 짐 찾기', note: PICK, leg: { m: 'sub', r: [S(1, '칠성시장', '동대구')], txt: '도보 + 1호선 2정거장' } },
@@ -66,10 +65,9 @@
     ] },
     B: { label: '코스 B · 노을과 호수', stay: 'sansu', summary: '근대골목 · 동성로 · 앞산해넘이전망대 노을 · 수성못 야경 · 복어불고기, 다음 날 영남제일관. 산에 오르지 않고 입장료가 없습니다.', stops: [
       { d: 1, t: '11:00', k: 'dongdaegu', title: '동대구역 집합', note: BAG },
-      { d: 1, t: '11:20', k: 'shinsegae', title: '동대구역 주변 둘러보기', note: '대구신세계 구경 · 카페 · 단체 사진', leg: { m: 'walk', txt: '연결 통로' } },
-      { d: 1, t: '12:30', k: 'lunch', title: '점심: 대구 음식 (택 1)', note: LUNCH, leg: { m: 'sub', r: [S(1, '동대구', '반월당')], txt: '1호선 5정거장' } },
-      { d: 1, t: '13:40', k: 'geundae', title: '근대골목', note: GEUNDAE, leg: { m: 'walk', txt: '도보 10분' } },
-      { d: 1, t: '15:10', k: 'spark', title: '동성로 · 동성로 스파크', note: SPARK, leg: { m: 'walk', txt: '도보 10분' } },
+      { d: 1, t: '11:40', k: 'lunch', title: '점심: 대구 음식 (택 1)', note: LUNCH, leg: { m: 'sub', r: [S(1, '동대구', '반월당')], txt: '1호선 5정거장' } },
+      { d: 1, t: '12:50', k: 'geundae', title: '근대골목', note: GEUNDAE, leg: { m: 'walk', txt: '도보 10분' } },
+      { d: 1, t: '14:20', k: 'spark', title: '동성로 · 동성로 스파크', note: SPARK, leg: { m: 'walk', txt: '도보 10분' } },
       { d: 1, t: '16:40', k: 'haenumi', title: '앞산해넘이전망대', note: '산에 오르지 않고 보는 노을과 도심', leg: { m: 'taxi', txt: '택시 15분' } },
       { d: 1, t: '17:50', k: 'suseong', title: '수성못 야경 산책', note: '호수에 비친 도심 불빛', leg: { m: 'taxi', txt: '택시 15분' } },
       { d: 1, t: '18:40', k: 'deuran', title: '저녁: 들안길 복어불고기', note: BOK, leg: { m: 'walk', txt: '도보 15분' } },
@@ -83,10 +81,9 @@
     ] },
     C: { label: '코스 C · 대표 명소', stay: 'sansu', summary: '근대골목 · 동성로 · 83타워 노을 · 수성못 야경 · 복어불고기, 다음 날 팔공산 케이블카. 대구에서 가장 이름난 곳을 돕니다. 둘째 날 09:00에 나서야 합니다.', stops: [
       { d: 1, t: '11:00', k: 'dongdaegu', title: '동대구역 집합', note: BAG },
-      { d: 1, t: '11:20', k: 'shinsegae', title: '동대구역 주변 둘러보기', note: '대구신세계 구경 · 카페 · 단체 사진', leg: { m: 'walk', txt: '연결 통로' } },
-      { d: 1, t: '12:30', k: 'lunch', title: '점심: 대구 음식 (택 1)', note: LUNCH, leg: { m: 'sub', r: [S(1, '동대구', '반월당')], txt: '1호선 5정거장' } },
-      { d: 1, t: '13:40', k: 'geundae', title: '근대골목', note: GEUNDAE, leg: { m: 'walk', txt: '도보 10분' } },
-      { d: 1, t: '15:10', k: 'spark', title: '동성로 · 동성로 스파크', note: SPARK, leg: { m: 'walk', txt: '도보 10분' } },
+      { d: 1, t: '11:40', k: 'lunch', title: '점심: 대구 음식 (택 1)', note: LUNCH, leg: { m: 'sub', r: [S(1, '동대구', '반월당')], txt: '1호선 5정거장' } },
+      { d: 1, t: '12:50', k: 'geundae', title: '근대골목', note: GEUNDAE, leg: { m: 'walk', txt: '도보 10분' } },
+      { d: 1, t: '14:20', k: 'spark', title: '동성로 · 동성로 스파크', note: SPARK, leg: { m: 'walk', txt: '도보 10분' } },
       { d: 1, t: '16:40', k: 'tower', title: '83타워 전망대', note: '17:15 무렵 해넘이 → 도심과 이월드 조명 · 17:35에는 출발', leg: { m: 'sub', r: [S(2, '반월당', '두류')], txt: '2호선 4정거장 + 도보 15분' } },
       { d: 1, t: '18:00', k: 'suseong', title: '수성못 야경 산책', note: '호수에 비친 도심 불빛', leg: { m: 'taxi', txt: '택시 25분' } },
       { d: 1, t: '18:40', k: 'deuran', title: '저녁: 들안길 복어불고기', note: BOK, leg: { m: 'walk', txt: '도보 15분' } },
