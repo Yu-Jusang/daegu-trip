@@ -48,8 +48,8 @@
 
   // leg.m: sub | walk | taxi · leg.r: 지하철 구간 [[호선, 탄 역, 내린 역], ...]
   const COURSES = {
-    A: { label: '코스 A · 앞산 야경 (추천)', stay: 'sansu', summary: '근대골목 · 동성로 · 앞산 전망대 노을과 야경 · 찜갈비, 다음 날 영남제일관. 대구 시내가 한눈에 들어오는 전망대가 중심입니다.', stops: [
-      { d: 1, t: '11:00', k: 'dongdaegu', title: '동대구역 집합', note: BAG },
+    A: { label: '코스 A · 앞산 야경', stay: 'sansu', summary: '근대골목 · 동성로 · 앞산 전망대 노을과 야경 · 찜갈비, 다음 날 영남제일관. 대구 시내가 한눈에 들어오는 전망대가 중심입니다.', stops: [
+      { d: 1, t: '11:00', k: 'dongdaegu', title: '동대구역 집합', note: BAG, g: 'g-open' },
       { d: 1, t: '11:40', k: 'lunch', title: '점심: 따로국밥', note: LUNCH, leg: { m: 'sub', r: [S(1, '동대구', '중앙로')], txt: '1호선 4정거장' } },
       { d: 1, t: '12:50', k: 'geundae', title: '근대골목', note: GEUNDAE, leg: { m: 'walk', txt: '도보 10분' } },
       { d: 1, t: '14:20', k: 'spark', title: '동성로 · 동성로 스파크', note: SPARK, leg: { m: 'walk', txt: '도보 10분' } },
@@ -64,7 +64,7 @@
       { d: 2, t: '12:10', k: 'dongdaegu', title: '동대구 터미널 집합 · 해산', note: '12:30 서울행 고속버스 · 터미널은 동대구역 바로 옆', leg: { m: 'walk', txt: '도보 5분' } },
     ] },
     B: { label: '코스 B · 노을과 호수', stay: 'sansu', summary: '근대골목 · 동성로 · 앞산해넘이전망대 노을 · 수성못 야경 · 복어불고기, 다음 날 영남제일관. 산에 오르지 않고 입장료가 없습니다.', stops: [
-      { d: 1, t: '11:00', k: 'dongdaegu', title: '동대구역 집합', note: BAG },
+      { d: 1, t: '11:00', k: 'dongdaegu', title: '동대구역 집합', note: BAG, g: 'g-open' },
       { d: 1, t: '11:40', k: 'lunch', title: '점심: 따로국밥', note: LUNCH, leg: { m: 'sub', r: [S(1, '동대구', '중앙로')], txt: '1호선 4정거장' } },
       { d: 1, t: '12:50', k: 'geundae', title: '근대골목', note: GEUNDAE, leg: { m: 'walk', txt: '도보 10분' } },
       { d: 1, t: '14:20', k: 'spark', title: '동성로 · 동성로 스파크', note: SPARK, leg: { m: 'walk', txt: '도보 10분' } },
@@ -79,8 +79,8 @@
       { d: 2, t: '11:10', k: 'shinsegae', title: '대구신세계에서 해장 브런치', note: '식당가 · 기념품 사기', leg: { m: 'taxi', txt: '택시 10분' } },
       { d: 2, t: '12:10', k: 'dongdaegu', title: '동대구 터미널 집합 · 해산', note: '12:30 서울행 고속버스 · 터미널은 동대구역 바로 옆', leg: { m: 'walk', txt: '도보 5분' } },
     ] },
-    C: { label: '코스 C · 대표 명소', stay: 'sansu', summary: '근대골목 · 동성로 · 83타워 노을 · 수성못 야경 · 복어불고기, 다음 날 팔공산 케이블카. 대구에서 가장 이름난 곳을 돕니다. 둘째 날 09:00에 나서야 합니다.', stops: [
-      { d: 1, t: '11:00', k: 'dongdaegu', title: '동대구역 집합', note: BAG },
+    C: { label: '코스 C · 대표 명소 (유력)', stay: 'sansu', summary: '근대골목 · 동성로 · 83타워 노을 · 수성못 야경 · 복어불고기, 다음 날 팔공산 케이블카. 대구에서 가장 이름난 곳을 돕니다. 둘째 날 09:00에 나서야 합니다.', stops: [
+      { d: 1, t: '11:00', k: 'dongdaegu', title: '동대구역 집합', note: BAG, g: 'g-open' },
       { d: 1, t: '11:40', k: 'lunch', title: '점심: 따로국밥', note: LUNCH, leg: { m: 'sub', r: [S(1, '동대구', '중앙로')], txt: '1호선 4정거장' } },
       { d: 1, t: '12:50', k: 'geundae', title: '근대골목', note: GEUNDAE, leg: { m: 'walk', txt: '도보 10분' } },
       { d: 1, t: '14:20', k: 'spark', title: '동성로 · 동성로 스파크', note: SPARK, leg: { m: 'walk', txt: '도보 10분' } },
@@ -125,7 +125,7 @@
   const guideHTML = gid => {
     const card = gid && document.getElementById(gid);
     if (!card) return '';
-    const parts = ['.g-where', '.deflist', '.g-tip'].map(sel => card.querySelector(sel)).filter(Boolean).map(e => e.outerHTML).join('');
+    const parts = ['.g-where', '.g-talk', '.deflist', '.g-tip'].map(sel => card.querySelector(sel)).filter(Boolean).map(e => e.outerHTML).join('');
     return `<details class="tl-guide"><summary>여행지 안내</summary><div class="tl-guide-body">${parts}</div></details>`;
   };
 
@@ -147,7 +147,7 @@
       }
       const k = count[s.k] = (count[s.k] || 0) + 1;
       const [lat, lng] = P[s.k].ll, shift = (k - 1) * 0.0005;
-      const guide = guideHTML(P[s.k].g);
+      const guide = guideHTML(s.g || P[s.k].g);
       const m = L.marker([lat - shift * 0.4, lng + shift], {
         icon: L.divIcon({ className: '', html: `<div class="pin d${s.d}" data-n="${s.n}">${s.n}</div>`, iconSize: [28, 28], iconAnchor: [14, 14] }),
         riseOnHover: true, title: `${s.n}. ${s.title}`,
@@ -172,7 +172,7 @@
       html += `<p class="tl-day">${d === 1 ? '2026. 12. 26 (토) · 1일차' : '2026. 12. 27 (일) · 2일차'}</p>`;
       c.stops.filter(s => s.d === d).forEach(s => {
         const tag = s.leg ? `<span class="tag ${s.leg.m === 'sub' ? 'tag-sub' : s.leg.m === 'taxi' ? 'tag-both' : 'tag-local'}">${s.leg.txt}</span>` : '';
-        const more = guideHTML(P[s.k].g);
+        const more = guideHTML(s.g || P[s.k].g);
         html += `<article class="tl-item" data-n="${s.n}"><div class="tl-when"><time class="tl-time">${s.t}</time></div><div class="tl-body"><div class="tl-head"><h3 class="tl-title"><span class="num-badge d${s.d}">${s.n}</span>${s.title}</h3>${tag}</div><div class="tl-content"><p>${s.note}</p>${more}</div></div></article>`;
       });
     });
@@ -180,7 +180,7 @@
     plan.appendChild(box);
   });
 
-  let cur = 'A', day = 'all';
+  let cur = 'C', day = 'all';
   function render() {
     Object.entries(groups).forEach(([id, g]) => [1, 2].forEach(d => {
       const on = id === cur && (day === 'all' || +day === d);

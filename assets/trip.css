@@ -110,3 +110,7 @@
 #s-budget tbody th { text-align: left; border-bottom: 1px solid var(--rule); }
 .sw.l2 { border-top-color: #1f9d55; }
 .stn-label.l2 { color: #146c3a; }
+.g-talk { margin: 10px 0 12px; padding: 10px 14px; background: var(--accent-soft); border-radius: 8px; }
+.g-talk p { margin: 0 0 8px; }
+.g-talk p:last-child { margin-bottom: 0; }
+.g-talk .g-talk-h { font-weight: 700; font-size: 13px; color: var(--accent); margin-bottom: 4px; }
