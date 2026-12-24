@@ -108,3 +108,5 @@
 .leaflet-popup-content .tl-guide-body dt { font-weight: 700; margin-top: 4px; }
 
 #s-budget tbody th { text-align: left; border-bottom: 1px solid var(--rule); }
+.sw.l2 { border-top-color: #1f9d55; }
+.stn-label.l2 { color: #146c3a; }
