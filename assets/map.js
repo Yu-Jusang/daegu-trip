@@ -22,7 +22,7 @@
     dongdaegu: { ll: [35.87900, 128.62830], name: '동대구역' },
     sansu:     { ll: [35.92400, 128.66650], name: '숙소 · 산수촌 (대구 동구 도평로 271)', approx: true, g: 'g-sansu' },
     shinsegae: { ll: [35.87860, 128.62920], name: '대구신세계 (동대구역 연결)', approx: true, g: 'g-shinsegae' },
-    lunch:     { ll: [35.86800, 128.59500], name: '반월당 · 중앙로 · 동성로 일대', approx: true, g: 'g-lunch' },
+    lunch:     { ll: [35.87130, 128.59250], name: '국일따로국밥 (중앙로역 근처)', approx: true, g: 'g-lunch' },
     geundae:   { ll: [35.86794, 128.58784], name: '근대골목 (계산성당)', g: 'g-geundae' },
     spark:     { ll: [35.86880, 128.59560], name: '동성로 스파크', approx: true, g: 'g-spark' },
     apsan:     { ll: [35.82433, 128.58699], name: '앞산 케이블카 승강장', g: 'g-apsan' },
@@ -35,7 +35,7 @@
     deuran:    { ll: [35.83700, 128.62300], name: '들안길 먹거리타운', approx: true, g: 'g-suseong' },
   };
 
-  const LUNCH = '따로국밥 · 납작만두 · 찜갈비 · 중화비빔밥 중 그날 기분대로';
+  const LUNCH = '1순위 국일따로국밥 · 2순위 중화반점(야끼우동) · 3순위 미성당(납작만두)';
   const JJIM = '1순위 낙영찜갈비 · 대안 벙글벙글찜갈비 · 산호찜갈비 (한 골목)';
   const BOK = '1순위 미성복어불고기 들안길 본점 · 대안 센복국';
   const NIGHT = '레크리에이션 · 노래방 → 야식 → 술자리, 새벽까지';
@@ -50,7 +50,7 @@
   const COURSES = {
     A: { label: '코스 A · 앞산 야경 (추천)', stay: 'sansu', summary: '근대골목 · 동성로 · 앞산 전망대 노을과 야경 · 찜갈비, 다음 날 영남제일관. 대구 시내가 한눈에 들어오는 전망대가 중심입니다.', stops: [
       { d: 1, t: '11:00', k: 'dongdaegu', title: '동대구역 집합', note: BAG },
-      { d: 1, t: '11:40', k: 'lunch', title: '점심: 대구 음식 (택 1)', note: LUNCH, leg: { m: 'sub', r: [S(1, '동대구', '반월당')], txt: '1호선 5정거장' } },
+      { d: 1, t: '11:40', k: 'lunch', title: '점심: 따로국밥', note: LUNCH, leg: { m: 'sub', r: [S(1, '동대구', '중앙로')], txt: '1호선 4정거장' } },
       { d: 1, t: '12:50', k: 'geundae', title: '근대골목', note: GEUNDAE, leg: { m: 'walk', txt: '도보 10분' } },
       { d: 1, t: '14:20', k: 'spark', title: '동성로 · 동성로 스파크', note: SPARK, leg: { m: 'walk', txt: '도보 10분' } },
       { d: 1, t: '16:20', k: 'apsan', title: '앞산 케이블카 · 전망대', note: '17:15 무렵 해넘이 → 불 켜진 대구 시내 전체가 발아래', leg: { m: 'taxi', txt: '택시 20분' } },
@@ -65,7 +65,7 @@
     ] },
     B: { label: '코스 B · 노을과 호수', stay: 'sansu', summary: '근대골목 · 동성로 · 앞산해넘이전망대 노을 · 수성못 야경 · 복어불고기, 다음 날 영남제일관. 산에 오르지 않고 입장료가 없습니다.', stops: [
       { d: 1, t: '11:00', k: 'dongdaegu', title: '동대구역 집합', note: BAG },
-      { d: 1, t: '11:40', k: 'lunch', title: '점심: 대구 음식 (택 1)', note: LUNCH, leg: { m: 'sub', r: [S(1, '동대구', '반월당')], txt: '1호선 5정거장' } },
+      { d: 1, t: '11:40', k: 'lunch', title: '점심: 따로국밥', note: LUNCH, leg: { m: 'sub', r: [S(1, '동대구', '중앙로')], txt: '1호선 4정거장' } },
       { d: 1, t: '12:50', k: 'geundae', title: '근대골목', note: GEUNDAE, leg: { m: 'walk', txt: '도보 10분' } },
       { d: 1, t: '14:20', k: 'spark', title: '동성로 · 동성로 스파크', note: SPARK, leg: { m: 'walk', txt: '도보 10분' } },
       { d: 1, t: '16:40', k: 'haenumi', title: '앞산해넘이전망대', note: '산에 오르지 않고 보는 노을과 도심', leg: { m: 'taxi', txt: '택시 15분' } },
@@ -81,7 +81,7 @@
     ] },
     C: { label: '코스 C · 대표 명소', stay: 'sansu', summary: '근대골목 · 동성로 · 83타워 노을 · 수성못 야경 · 복어불고기, 다음 날 팔공산 케이블카. 대구에서 가장 이름난 곳을 돕니다. 둘째 날 09:00에 나서야 합니다.', stops: [
       { d: 1, t: '11:00', k: 'dongdaegu', title: '동대구역 집합', note: BAG },
-      { d: 1, t: '11:40', k: 'lunch', title: '점심: 대구 음식 (택 1)', note: LUNCH, leg: { m: 'sub', r: [S(1, '동대구', '반월당')], txt: '1호선 5정거장' } },
+      { d: 1, t: '11:40', k: 'lunch', title: '점심: 따로국밥', note: LUNCH, leg: { m: 'sub', r: [S(1, '동대구', '중앙로')], txt: '1호선 4정거장' } },
       { d: 1, t: '12:50', k: 'geundae', title: '근대골목', note: GEUNDAE, leg: { m: 'walk', txt: '도보 10분' } },
       { d: 1, t: '14:20', k: 'spark', title: '동성로 · 동성로 스파크', note: SPARK, leg: { m: 'walk', txt: '도보 10분' } },
       { d: 1, t: '16:40', k: 'tower', title: '83타워 전망대', note: '17:15 무렵 해넘이 → 도심과 이월드 조명 · 17:35에는 출발', leg: { m: 'sub', r: [S(2, '반월당', '두류')], txt: '2호선 4정거장 + 도보 15분' } },
