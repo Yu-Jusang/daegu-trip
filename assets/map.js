@@ -36,7 +36,7 @@
   const LUNCH = '1순위 국일따로국밥 · 2순위 중화반점(야끼우동) · 3순위 미성당(납작만두)';
   const BOK = '녹양구이 두산동점 · 석쇠불고기, 곱창전골, 먹을 사람은 뭉티기';
   const NIGHT = '팀 게임 → 야식 → 노래방 → 마피아와 새벽 미션';
-  const IN = '장보는 팀은 20:45에 먼저 마트로, 나머지는 21:05에 택시 3대로 숙소로';
+  const IN = '장보는 팀은 20:00에 먼저 마트로, 나머지는 20:05에 택시 3대로 숙소로';
   const S = (l, a, b) => [l, a, b];
 
   // leg.m: sub | walk | taxi · leg.r: 지하철 구간 [[호선, 탄 역, 내린 역], ...]
@@ -51,9 +51,8 @@
       { d: 1, t: '16:40', k: 'tower', title: '83타워 전망대', alt: { more: '수성못으로 일찍 출발합니다.', shut: '<a href="https://map.kakao.com/?q=%EC%95%9E%EC%82%B0%EC%BC%80%EC%9D%B4%EB%B8%94%EC%B9%B4">앞산 전망대</a>로 갑니다. 반월당에서 택시를 타고 케이블카로 올라가면 대구 야경이 한눈에 보입니다. 12월 토요일은 20시까지 하고 요금은 따로 냅니다. 바람 때문에 케이블카도 멈추면 무료로 늘 열려 있는 <a href="https://map.kakao.com/?q=%EC%95%84%EC%96%91%EA%B8%B0%EC%B0%BB%EA%B8%B8">아양기찻길</a>에서 금호강 야경을 봅니다.' }, note: '17:15 무렵 해넘이 → 도심과 이월드 조명 · 17:35에는 출발', leg: { m: 'sub', r: [S(2, '반월당', '두류')], txt: '2호선 4정거장 + 도보 15분' } },
       { d: 1, t: '18:00', k: 'suseong', title: '수성못 야경 산책', alt: { more: '못가를 더 걷거나 근처 카페에서 몸을 녹입니다.', shut: '비가 오거나 너무 추우면 산책을 빼고 식당으로 바로 갑니다. 식당에 앞당겨도 되는지 먼저 전화합니다.' }, note: '호수에 비친 도심 불빛 · 25분 산책', leg: { m: 'taxi', txt: '택시 25분' } },
       { d: 1, t: '18:30', k: 'deuran', title: '저녁: 뭉티기집 녹양구이', alt: { shut: '근처 <a href="https://map.kakao.com/?q=김갑동맛국밥 수성못">김갑동맛국밥</a>에 전화합니다. 거기도 안 되면 <a href="https://map.kakao.com/?q=서문시장 야시장">서문야시장</a>에서 팀별로 사 먹습니다. 12월까지 토요일 19:00–23:30에 합니다.' }, note: BOK, leg: { m: 'walk', txt: '도보 5분쯤' } },
-      { d: 1, t: '20:15', k: 'suseong', title: '수성못 카페', alt: { shut: '13명 자리가 없으면 카페를 빼고 바로 숙소로 갑니다.' }, note: '콩카페 대구수성못점 · 50분쯤 쉬며 이야기 · 음료는 각자 내기', leg: { m: 'walk', txt: '도보 이동' } },
-      { d: 1, t: '21:40', k: 'sansu', title: '산수촌 입실', alt: { shut: '숙소로 야식 배달이 안 되면 장보는 팀이 <a href="https://map.kakao.com/?q=%ED%8F%89%ED%99%94%EC%8B%9C%EC%9E%A5%20%EB%8B%AD%EB%98%A5%EC%A7%91%EA%B3%A8%EB%AA%A9">평화시장 닭똥집골목</a>에서 포장해 옵니다.' }, note: IN, leg: { m: 'taxi', txt: '택시 약 35분' } },
-      { d: 1, t: '21:50', k: 'sansu', title: '숙소의 밤', note: NIGHT },
+      { d: 1, t: '20:40', k: 'sansu', title: '산수촌 입실', alt: { shut: '숙소로 야식 배달이 안 되면 장보는 팀이 <a href="https://map.kakao.com/?q=%ED%8F%89%ED%99%94%EC%8B%9C%EC%9E%A5%20%EB%8B%AD%EB%98%A5%EC%A7%91%EA%B3%A8%EB%AA%A9">평화시장 닭똥집골목</a>에서 포장해 옵니다.' }, note: IN, leg: { m: 'taxi', txt: '택시 약 35분' } },
+      { d: 1, t: '21:00', k: 'sansu', title: '숙소의 밤', note: NIGHT },
       { d: 2, t: '09:00', k: 'sansu', title: '정리 · 퇴실', alt: { more: '일찍 일어난 사람끼리 <a href="https://map.kakao.com/?q=%EB%8C%80%EA%B5%AC%EB%8F%84%EB%8F%99%EC%B8%A1%EB%B0%B1%EB%82%98%EB%AC%B4%EC%88%B2">도동 측백나무숲</a>에 다녀옵니다. 숙소에서 걸어서 몇 분입니다.' }, note: '버스 시간 때문에 꼭 지켜야 하는 시간' },
       { d: 2, t: '09:30', k: 'palgong', title: '팔공산 케이블카', alt: { more: '근처 <a href="https://map.kakao.com/?q=%EB%8F%99%ED%99%94%EC%82%AC%20%EB%8C%80%EA%B5%AC">동화사</a>는 넓어서 시간이 모자랍니다. 산 위에서 더 쉬고 10:40 택시를 지킵니다.', shut: '도착해서 멈춘 걸 알았으면 가까운 <a href="https://map.kakao.com/?q=%EB%8F%99%ED%99%94%EC%82%AC%20%EB%8C%80%EA%B5%AC">동화사</a>로 갑니다. 9시부터 하고 무료입니다. 출발 전에 알았으면 <a href="https://map.kakao.com/?q=%EC%98%81%EB%82%A8%EC%A0%9C%EC%9D%BC%EA%B4%80">영남제일관</a>과 <a href="https://map.kakao.com/?q=%EB%8F%99%EC%B4%8C%EC%9C%A0%EC%9B%90%EC%A7%80">동촌유원지</a> 강변으로 갑니다.' }, note: '첫 운행에 맞춰 도착 · 산 위 전망과 산책 · 10:40에는 택시 타기', leg: { m: 'taxi', txt: '택시 30분' } },
       { d: 2, t: '11:20', k: 'noodle', title: '점심: 누른국수와 고디탕', alt: { more: '11시 전에 내려왔으면 오는 길에 <a href="https://map.kakao.com/?q=%EC%95%84%EC%96%91%EA%B8%B0%EC%B0%BB%EA%B8%B8">아양기찻길</a>에 들릅니다.', shut: '자리가 없거나 문을 닫았으면 <a href="https://map.kakao.com/?q=신암태양칼국수">신암태양칼국수</a>나 <a href="https://map.kakao.com/?q=현풍닭칼국수%20신천점">현풍닭칼국수 신천점</a>으로 갑니다. 둘 다 안 되면 지하철로 한 정거장인 <a href="https://map.kakao.com/?q=%EB%8C%80%EA%B5%AC%EC%8B%A0%EC%84%B8%EA%B3%84">대구신세계</a> 식당가에서 간단히 먹습니다. 12:10 집합은 그대로입니다.' }, note: '고향집칼국수 · 메뉴는 미리 주문 · 11:55에 나오기', leg: { m: 'taxi', txt: '택시 40분' } },
