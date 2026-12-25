@@ -104,6 +104,8 @@
 .tl-guide-body .g-where { margin: 0 0 6px; }
 .leaflet-popup-content .tl-guide summary { color: #c8323f; }
 .leaflet-popup-content .tl-guide-body { color: #222; border-left-color: #ccc; font-size: 13px; max-height: 240px; overflow-y: auto; overscroll-behavior: contain; }
+.leaflet-popup-content .g-talk { background: #fbeeee; color: #222; }
+.leaflet-popup-content .g-talk .g-talk-h { color: #c8323f; }
 .leaflet-popup-content .tl-guide-body dl, .leaflet-popup-content .tl-guide-body dd { margin: 0; }
 .leaflet-popup-content .tl-guide-body dt { font-weight: 700; margin-top: 4px; }
 
@@ -114,3 +116,8 @@
 .g-talk p { margin: 0 0 8px; }
 .g-talk p:last-child { margin-bottom: 0; }
 .g-talk .g-talk-h { font-weight: 700; font-size: 13px; color: var(--accent); margin-bottom: 4px; }
+
+.tl-alt { margin: 8px 0 0; padding: 8px 12px; border: 1px dashed var(--rule-strong); border-radius: 8px; font-size: 13.5px; }
+.tl-alt div + div { margin-top: 6px; }
+.tl-alt dt { font-weight: 700; color: var(--text); }
+.tl-alt dd { margin: 0; color: var(--text-2); }
