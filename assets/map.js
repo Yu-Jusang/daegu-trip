@@ -1,4 +1,4 @@
-// 대구 1박 2일: 코스 후보 지도 + 일정 (Leaflet + OpenStreetMap)
+// 대구 1박 2일: 지도 + 일정 (Leaflet + OpenStreetMap)
 (function () {
   // 지하철 (OpenStreetMap 역 좌표, 동구청 · 원대는 대략)
   const LINES = {
@@ -25,70 +25,31 @@
     lunch:     { ll: [35.87130, 128.59250], name: '국일따로국밥 (중앙로역 근처)', approx: true, g: 'g-lunch' },
     geundae:   { ll: [35.86794, 128.58784], name: '근대골목 (계산성당)', g: 'g-geundae' },
     spark:     { ll: [35.86880, 128.59560], name: '동성로 스파크', approx: true, g: 'g-spark' },
-    apsan:     { ll: [35.82433, 128.58699], name: '앞산 케이블카 승강장', g: 'g-apsan' },
-    haenumi:   { ll: [35.83000, 128.57600], name: '앞산해넘이전망대', approx: true, g: 'g-haenumi' },
     tower:     { ll: [35.85350, 128.56627], name: '83타워 (두류공원 · 이월드)', g: 'g-tower' },
     palgong:   { ll: [35.99083, 128.69482], name: '팔공산 케이블카 승강장', g: 'g-palgong' },
-    yeongnam:  { ll: [35.87900, 128.65500], name: '영남제일관 (망우공원)', approx: true, g: 'g-yeongnam' },
-    jjim:      { ll: [35.86970, 128.60500], name: '동인동 찜갈비 골목', approx: true, g: 'g-jjim' },
     suseong:   { ll: [35.82727, 128.61793], name: '수성못', g: 'g-suseong' },
     deuran:    { ll: [35.83700, 128.62300], name: '들안길 먹거리타운', approx: true, g: 'g-suseong' },
   };
 
   const LUNCH = '1순위 국일따로국밥 · 2순위 중화반점(야끼우동) · 3순위 미성당(납작만두)';
-  const JJIM = '1순위 낙영찜갈비 · 대안 벙글벙글찜갈비 · 산호찜갈비 (한 골목)';
   const BOK = '1순위 미성복어불고기 들안길 본점 · 대안 센복국';
   const NIGHT = '레크리에이션 · 노래방 → 야식 → 술자리, 새벽까지';
   const GEUNDAE = '청라언덕 · 3·1만세운동길 · 계산성당 · 이상화·서상돈 고택 · 약령시';
   const SPARK = '옥상 관람차 · 오락실 · 카페, 2시간쯤 자유 시간';
-  const BAG = '역 물품보관함에 짐 맡기기 (대형 칸 여러 개에 나눠 넣기)';
-  const PICK = '보관함에서 짐 찾기 · 술 · 안주 장보기';
-  const IN = '택시 4대로 이동 · 입실';
+  const IN = '택시 3대는 바로 숙소로, 1대는 마트에 들러 장보고 입실';
   const S = (l, a, b) => [l, a, b];
 
   // leg.m: sub | walk | taxi · leg.r: 지하철 구간 [[호선, 탄 역, 내린 역], ...]
   const COURSES = {
-    A: { label: '코스 A · 앞산 야경', stay: 'sansu', summary: '근대골목 · 동성로 · 앞산 전망대 노을과 야경 · 찜갈비, 다음 날 영남제일관. 대구 시내가 한눈에 들어오는 전망대가 중심입니다.', stops: [
-      { d: 1, t: '11:00', k: 'dongdaegu', title: '동대구역 집합', note: BAG, g: 'g-open' },
-      { d: 1, t: '11:40', k: 'lunch', title: '점심: 따로국밥', note: LUNCH, leg: { m: 'sub', r: [S(1, '동대구', '중앙로')], txt: '1호선 4정거장' } },
-      { d: 1, t: '12:50', k: 'geundae', title: '근대골목', note: GEUNDAE, leg: { m: 'walk', txt: '도보 10분' } },
-      { d: 1, t: '14:20', k: 'spark', title: '동성로 · 동성로 스파크', note: SPARK, leg: { m: 'walk', txt: '도보 10분' } },
-      { d: 1, t: '16:20', k: 'apsan', title: '앞산 케이블카 · 전망대', note: '17:15 무렵 해넘이 → 불 켜진 대구 시내 전체가 발아래', leg: { m: 'taxi', txt: '택시 20분' } },
-      { d: 1, t: '18:40', k: 'jjim', title: '저녁: 동인동 찜갈비', note: JJIM, leg: { m: 'taxi', txt: '택시 20분' } },
-      { d: 1, t: '20:10', k: 'dongdaegu', title: '동대구역에서 짐 찾기', note: PICK, leg: { m: 'sub', r: [S(1, '칠성시장', '동대구')], txt: '도보 + 1호선 2정거장' } },
-      { d: 1, t: '20:40', k: 'sansu', title: '산수촌 입실', note: IN, leg: { m: 'taxi', txt: '택시 약 20분' } },
-      { d: 1, t: '21:00', k: 'sansu', title: '숙소의 밤', note: NIGHT },
-      { d: 2, t: '10:00', k: 'sansu', title: '정리 · 퇴실', note: '늦어도 이 시간에는 나서기' },
-      { d: 2, t: '10:20', k: 'yeongnam', title: '영남제일관', note: '금호강 옆 언덕에 선 큰 성문 · 단체 사진', leg: { m: 'taxi', txt: '택시 15분' } },
-      { d: 2, t: '11:10', k: 'shinsegae', title: '대구신세계에서 해장 브런치', note: '식당가 · 기념품 사기', leg: { m: 'taxi', txt: '택시 10분' } },
-      { d: 2, t: '12:10', k: 'dongdaegu', title: '동대구 터미널 집합 · 해산', note: '12:30 서울행 고속버스 · 터미널은 동대구역 바로 옆', leg: { m: 'walk', txt: '도보 5분' } },
-    ] },
-    B: { label: '코스 B · 노을과 호수', stay: 'sansu', summary: '근대골목 · 동성로 · 앞산해넘이전망대 노을 · 수성못 야경 · 복어불고기, 다음 날 영남제일관. 산에 오르지 않고 입장료가 없습니다.', stops: [
-      { d: 1, t: '11:00', k: 'dongdaegu', title: '동대구역 집합', note: BAG, g: 'g-open' },
-      { d: 1, t: '11:40', k: 'lunch', title: '점심: 따로국밥', note: LUNCH, leg: { m: 'sub', r: [S(1, '동대구', '중앙로')], txt: '1호선 4정거장' } },
-      { d: 1, t: '12:50', k: 'geundae', title: '근대골목', note: GEUNDAE, leg: { m: 'walk', txt: '도보 10분' } },
-      { d: 1, t: '14:20', k: 'spark', title: '동성로 · 동성로 스파크', note: SPARK, leg: { m: 'walk', txt: '도보 10분' } },
-      { d: 1, t: '16:40', k: 'haenumi', title: '앞산해넘이전망대', note: '산에 오르지 않고 보는 노을과 도심', leg: { m: 'taxi', txt: '택시 15분' } },
-      { d: 1, t: '17:50', k: 'suseong', title: '수성못 야경 산책', note: '호수에 비친 도심 불빛', leg: { m: 'taxi', txt: '택시 15분' } },
-      { d: 1, t: '18:40', k: 'deuran', title: '저녁: 들안길 복어불고기', note: BOK, leg: { m: 'walk', txt: '도보 15분' } },
-      { d: 1, t: '20:10', k: 'dongdaegu', title: '동대구역에서 짐 찾기', note: PICK, leg: { m: 'taxi', txt: '택시 15분' } },
-      { d: 1, t: '20:40', k: 'sansu', title: '산수촌 입실', note: IN, leg: { m: 'taxi', txt: '택시 약 20분' } },
-      { d: 1, t: '21:00', k: 'sansu', title: '숙소의 밤', note: NIGHT },
-      { d: 2, t: '10:00', k: 'sansu', title: '정리 · 퇴실', note: '늦어도 이 시간에는 나서기' },
-      { d: 2, t: '10:20', k: 'yeongnam', title: '영남제일관', note: '금호강 옆 언덕에 선 큰 성문 · 단체 사진', leg: { m: 'taxi', txt: '택시 15분' } },
-      { d: 2, t: '11:10', k: 'shinsegae', title: '대구신세계에서 해장 브런치', note: '식당가 · 기념품 사기', leg: { m: 'taxi', txt: '택시 10분' } },
-      { d: 2, t: '12:10', k: 'dongdaegu', title: '동대구 터미널 집합 · 해산', note: '12:30 서울행 고속버스 · 터미널은 동대구역 바로 옆', leg: { m: 'walk', txt: '도보 5분' } },
-    ] },
-    C: { label: '코스 C · 대표 명소 (유력)', stay: 'sansu', summary: '근대골목 · 동성로 · 83타워 노을 · 수성못 야경 · 복어불고기, 다음 날 팔공산 케이블카. 대구에서 가장 이름난 곳을 돕니다. 둘째 날 09:00에 나서야 합니다.', stops: [
-      { d: 1, t: '11:00', k: 'dongdaegu', title: '동대구역 집합', note: BAG, g: 'g-open' },
-      { d: 1, t: '11:40', k: 'lunch', title: '점심: 따로국밥', note: LUNCH, leg: { m: 'sub', r: [S(1, '동대구', '중앙로')], txt: '1호선 4정거장' } },
-      { d: 1, t: '12:50', k: 'geundae', title: '근대골목', note: GEUNDAE, leg: { m: 'walk', txt: '도보 10분' } },
-      { d: 1, t: '14:20', k: 'spark', title: '동성로 · 동성로 스파크', note: SPARK, leg: { m: 'walk', txt: '도보 10분' } },
+    C: { label: '확정 일정', stay: 'sansu', summary: '근대골목 · 동성로 · 83타워 노을 · 수성못 야경 · 복어불고기, 다음 날 팔공산 케이블카. 대구에서 가장 이름난 곳을 돕니다. 둘째 날 09:00에 나서야 합니다.', stops: [
+      { d: 1, t: '11:00', k: 'dongdaegu', title: '동대구역 집합', note: '인원 확인 후 바로 출발 · 짐은 각자 메고 다니기', g: 'g-open' },
+      { d: 1, t: '11:30', k: 'lunch', title: '점심: 따로국밥', note: LUNCH, leg: { m: 'sub', r: [S(1, '동대구', '중앙로')], txt: '1호선 4정거장, 약 20분' } },
+      { d: 1, t: '12:40', k: 'geundae', title: '근대골목', note: GEUNDAE, leg: { m: 'walk', txt: '도보 10분' } },
+      { d: 1, t: '14:10', k: 'spark', title: '동성로 · 동성로 스파크', note: SPARK, leg: { m: 'walk', txt: '도보 10분' } },
       { d: 1, t: '16:40', k: 'tower', title: '83타워 전망대', note: '17:15 무렵 해넘이 → 도심과 이월드 조명 · 17:35에는 출발', leg: { m: 'sub', r: [S(2, '반월당', '두류')], txt: '2호선 4정거장 + 도보 15분' } },
       { d: 1, t: '18:00', k: 'suseong', title: '수성못 야경 산책', note: '호수에 비친 도심 불빛', leg: { m: 'taxi', txt: '택시 25분' } },
       { d: 1, t: '18:40', k: 'deuran', title: '저녁: 들안길 복어불고기', note: BOK, leg: { m: 'walk', txt: '도보 15분' } },
-      { d: 1, t: '20:10', k: 'dongdaegu', title: '동대구역에서 짐 찾기', note: PICK, leg: { m: 'taxi', txt: '택시 15분' } },
-      { d: 1, t: '20:40', k: 'sansu', title: '산수촌 입실', note: IN, leg: { m: 'taxi', txt: '택시 약 20분' } },
+      { d: 1, t: '20:40', k: 'sansu', title: '산수촌 입실', note: IN, leg: { m: 'taxi', txt: '택시 약 35분' } },
       { d: 1, t: '21:00', k: 'sansu', title: '숙소의 밤', note: NIGHT },
       { d: 2, t: '09:00', k: 'sansu', title: '정리 · 퇴실', note: '버스 시간 때문에 꼭 지켜야 하는 시간' },
       { d: 2, t: '09:30', k: 'palgong', title: '팔공산 케이블카', note: '첫 운행에 맞춰 도착 · 산 위 전망과 산책 · 10:50에는 택시 타기', leg: { m: 'taxi', txt: '택시 30분' } },
@@ -158,13 +119,9 @@
     groups[id] = g;
   });
 
-  // 코스 버튼 + 요약 + 타임라인
-  const bar = document.getElementById('course-bar');
+  // 요약 + 타임라인
   const plan = document.getElementById('plan');
   Object.entries(COURSES).forEach(([id, c]) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.dataset.course = id; b.textContent = c.label;
-    bar.appendChild(b);
     const box = document.createElement('div');
     box.className = 'timeline'; box.dataset.course = id;
     let html = '';
@@ -180,7 +137,7 @@
     plan.appendChild(box);
   });
 
-  let cur = 'C', day = 'all';
+  const cur = 'C'; let day = 'all';
   function render() {
     Object.entries(groups).forEach(([id, g]) => [1, 2].forEach(d => {
       const on = id === cur && (day === 'all' || +day === d);
@@ -189,9 +146,7 @@
     const c = COURSES[cur];
     document.querySelectorAll('.stay-pin').forEach(p => p.classList.toggle('on', p.dataset.stay === c.stay));
     document.querySelectorAll('#plan .timeline').forEach(t => { t.hidden = t.dataset.course !== cur; });
-    bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.course === cur));
     document.querySelectorAll('[data-day]').forEach(b => b.setAttribute('aria-pressed', b.dataset.day === day));
-    document.querySelectorAll('.course-name').forEach(e => { e.textContent = c.label; });
     document.querySelectorAll('.course-sum').forEach(e => { e.textContent = `숙소 ${STAYS[c.stay]} · ${c.summary}`; });
     const pts = c.stops.filter(s => day === 'all' || s.d === +day).map(s => P[s.k].ll);
     map.fitBounds(L.latLngBounds(pts), { padding: [36, 36] });
@@ -208,7 +163,6 @@
       it.onclick = e => { if (e.target.closest('a, details')) return; mark(+it.dataset.n, true); document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
     });
   }
-  bar.addEventListener('click', e => { const b = e.target.closest('button[data-course]'); if (!b) return; cur = b.dataset.course; day = 'all'; render(); });
   document.querySelectorAll('[data-day]').forEach(b => b.addEventListener('click', () => { day = b.dataset.day; render(); }));
   render();
 })();
