@@ -48,7 +48,7 @@
       { d: 1, t: '12:40', k: 'geundae', title: '근대골목', note: GEUNDAE, leg: { m: 'walk', txt: '도보 10분' } },
       { d: 1, t: '14:10', k: 'hyangchon', title: '향촌문화관', note: '1950년대 대구 골목을 실내에 되살린 전시관 · 입장료 1,000원', leg: { m: 'walk', txt: '도보 15분' } },
       { d: 1, t: '14:55', k: 'gamyeong', title: '경상감영공원 · 대구근대역사관', note: '조선 시대 관청 터와 1930년대 은행 건물 · 무료', leg: { m: 'walk', txt: '도보 5분' } },
-      { d: 1, t: '15:35', k: 'spark', title: '동성로 팀 사진 미션', note: '두 팀으로 나눠 미션 5개 · 이긴 팀은 밤 팀 게임에서 가산점', leg: { m: 'walk', txt: '도보 10분' } },
+      { d: 1, t: '15:35', k: 'spark', title: '동성로 팀 사진 미션', note: '세 팀이 사진 5장 찍어 오기 · 점수는 밤 팀 게임에 이어서 계산', leg: { m: 'walk', txt: '도보 10분' } },
       { d: 1, t: '16:40', k: 'tower', title: '83타워 전망대', note: '17:15 무렵 해넘이 → 도심과 이월드 조명 · 17:35에는 출발', leg: { m: 'sub', r: [S(2, '반월당', '두류')], txt: '2호선 4정거장 + 도보 15분' } },
       { d: 1, t: '18:00', k: 'suseong', title: '수성못 야경 산책', note: '호수에 비친 도심 불빛', leg: { m: 'taxi', txt: '택시 25분' } },
       { d: 1, t: '18:40', k: 'deuran', title: '저녁: 들안길 복어불고기', note: BOK, leg: { m: 'walk', txt: '도보 15분' } },
