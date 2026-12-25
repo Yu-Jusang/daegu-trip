@@ -21,7 +21,7 @@
   const P = {
     dongdaegu: { ll: [35.87900, 128.62830], name: '동대구역' },
     sansu:     { ll: [35.92400, 128.66650], name: '숙소 · 산수촌 (대구 동구 도평로 271)', approx: true, g: 'g-sansu' },
-    shinsegae: { ll: [35.87860, 128.62920], name: '대구신세계 (동대구역 연결)', approx: true, g: 'g-shinsegae' },
+    noodle:    { ll: [35.87510, 128.61740], name: '고향집칼국수 (신천역 앞)', approx: true, g: 'g-noodle' },
     lunch:     { ll: [35.87130, 128.59250], name: '국일따로국밥 (중앙로역 근처)', approx: true, g: 'g-lunch' },
     geundae:   { ll: [35.86794, 128.58784], name: '근대골목 (계산성당)', g: 'g-geundae' },
     hyangchon: { ll: [35.87350, 128.59370], name: '향촌문화관', approx: true, g: 'g-hyangchon' },
@@ -55,9 +55,9 @@
       { d: 1, t: '20:40', k: 'sansu', title: '산수촌 입실', alt: { shut: '숙소로 야식 배달이 안 되면 장보는 팀이 <a href="https://map.kakao.com/?q=%ED%8F%89%ED%99%94%EC%8B%9C%EC%9E%A5%20%EB%8B%AD%EB%98%A5%EC%A7%91%EA%B3%A8%EB%AA%A9">평화시장 닭똥집골목</a>에서 포장해 옵니다.' }, note: IN, leg: { m: 'taxi', txt: '택시 약 35분' } },
       { d: 1, t: '21:00', k: 'sansu', title: '숙소의 밤', note: NIGHT },
       { d: 2, t: '09:00', k: 'sansu', title: '정리 · 퇴실', alt: { more: '일찍 일어난 사람끼리 <a href="https://map.kakao.com/?q=%EB%8C%80%EA%B5%AC%EB%8F%84%EB%8F%99%EC%B8%A1%EB%B0%B1%EB%82%98%EB%AC%B4%EC%88%B2">도동 측백나무숲</a>에 다녀옵니다. 숙소에서 걸어서 몇 분입니다.' }, note: '버스 시간 때문에 꼭 지켜야 하는 시간' },
-      { d: 2, t: '09:30', k: 'palgong', title: '팔공산 케이블카', alt: { more: '근처 <a href="https://map.kakao.com/?q=%EB%8F%99%ED%99%94%EC%82%AC%20%EB%8C%80%EA%B5%AC">동화사</a>는 넓어서 시간이 모자랍니다. 산 위에서 더 쉬고 10:50 택시를 지킵니다.', shut: '도착해서 멈춘 걸 알았으면 가까운 <a href="https://map.kakao.com/?q=%EB%8F%99%ED%99%94%EC%82%AC%20%EB%8C%80%EA%B5%AC">동화사</a>로 갑니다. 9시부터 하고 무료입니다. 출발 전에 알았으면 <a href="https://map.kakao.com/?q=%EC%98%81%EB%82%A8%EC%A0%9C%EC%9D%BC%EA%B4%80">영남제일관</a>과 <a href="https://map.kakao.com/?q=%EB%8F%99%EC%B4%8C%EC%9C%A0%EC%9B%90%EC%A7%80">동촌유원지</a> 강변으로 갑니다.' }, note: '첫 운행에 맞춰 도착 · 산 위 전망과 산책 · 10:50에는 택시 타기', leg: { m: 'taxi', txt: '택시 30분' } },
-      { d: 2, t: '11:35', k: 'shinsegae', title: '대구신세계에서 간단히 브런치', alt: { more: '11시 전에 내려왔으면 오는 길에 <a href="https://map.kakao.com/?q=%EC%95%84%EC%96%91%EA%B8%B0%EC%B0%BB%EA%B8%B8">아양기찻길</a>에 들릅니다.', shut: '사람이 많으면 바로 옆 터미널에서 간단히 먹거나 포장합니다. 12:10 집합은 그대로입니다.' }, note: '빨리 나오는 메뉴나 포장', leg: { m: 'taxi', txt: '택시 40분' } },
-      { d: 2, t: '12:10', k: 'dongdaegu', title: '동대구 터미널 집합 · 해산', note: '12:30 서울행 고속버스 · 터미널은 동대구역 바로 옆', leg: { m: 'walk', txt: '도보 5분' } },
+      { d: 2, t: '09:30', k: 'palgong', title: '팔공산 케이블카', alt: { more: '근처 <a href="https://map.kakao.com/?q=%EB%8F%99%ED%99%94%EC%82%AC%20%EB%8C%80%EA%B5%AC">동화사</a>는 넓어서 시간이 모자랍니다. 산 위에서 더 쉬고 10:40 택시를 지킵니다.', shut: '도착해서 멈춘 걸 알았으면 가까운 <a href="https://map.kakao.com/?q=%EB%8F%99%ED%99%94%EC%82%AC%20%EB%8C%80%EA%B5%AC">동화사</a>로 갑니다. 9시부터 하고 무료입니다. 출발 전에 알았으면 <a href="https://map.kakao.com/?q=%EC%98%81%EB%82%A8%EC%A0%9C%EC%9D%BC%EA%B4%80">영남제일관</a>과 <a href="https://map.kakao.com/?q=%EB%8F%99%EC%B4%8C%EC%9C%A0%EC%9B%90%EC%A7%80">동촌유원지</a> 강변으로 갑니다.' }, note: '첫 운행에 맞춰 도착 · 산 위 전망과 산책 · 10:40에는 택시 타기', leg: { m: 'taxi', txt: '택시 30분' } },
+      { d: 2, t: '11:20', k: 'noodle', title: '점심: 누른국수와 고디탕', alt: { more: '11시 전에 내려왔으면 오는 길에 <a href="https://map.kakao.com/?q=%EC%95%84%EC%96%91%EA%B8%B0%EC%B0%BB%EA%B8%B8">아양기찻길</a>에 들릅니다.', shut: '자리가 없거나 문을 닫았으면 지하철로 한 정거장인 <a href="https://map.kakao.com/?q=%EB%8C%80%EA%B5%AC%EC%8B%A0%EC%84%B8%EA%B3%84">대구신세계</a> 식당가에서 간단히 먹습니다. 12:10 집합은 그대로입니다.' }, note: '고향집칼국수 · 메뉴는 미리 주문 · 11:55에 나오기', leg: { m: 'taxi', txt: '택시 40분' } },
+      { d: 2, t: '12:10', k: 'dongdaegu', title: '동대구 터미널 집합 · 해산', note: '12:30 서울행 고속버스 · 터미널은 동대구역 바로 옆', leg: { m: 'sub', r: [S(1, '신천', '동대구')], txt: '1호선 한 정거장, 약 15분' } },
     ] },
   };
   Object.values(COURSES).forEach(c => c.stops.forEach((s, i) => { s.n = i + 1; }));
